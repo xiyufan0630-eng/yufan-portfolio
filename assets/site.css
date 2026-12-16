@@ -1,14 +1,15 @@
-/* Yufan Xi portfolio: shared styles for the homepage and project pages.
+/* Yufan Xi portfolio: dark theme shared by the homepage and project pages.
    Static, no build step. All links are relative so the site works under /yufan-portfolio/. */
 
 :root {
-  --paper: #f7f4ee;       /* warm off-white background */
-  --ink: #17202a;         /* deep ink text */
-  --ink-muted: #56606a;   /* secondary text, 5.9:1 on paper */
-  --rule: #d8d2c6;        /* fine neutral dividers */
-  --cover: #ebe6da;       /* typographic cover fill */
-  --accent: #0d5c58;      /* restrained dark teal: links and focus, 7.2:1 on paper */
-  --accent-deep: #094643;
+  color-scheme: dark;
+  --bg: #0d0d0d;          /* page background */
+  --surface: #171717;     /* project covers and raised surfaces */
+  --text: #f4f4f2;        /* primary text */
+  --text-muted: #b5b5b5;  /* secondary text: about 9.5:1 on the page background */
+  --rule: #2a2a2a;        /* dividers and thin borders */
+  --rule-strong: #b5b5b5; /* hover state for borders */
+  --button-hover: #e2e2de;
   --max: 1200px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --gap: clamp(1rem, 2.5vw, 1.75rem);
@@ -23,12 +24,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -42,17 +44,21 @@ img {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
 }
 
 a:hover {
+  text-decoration-color: var(--text);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -81,8 +87,8 @@ section[id] {
   left: 1rem;
   top: -3rem;
   z-index: 10;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--bg);
   padding: 0.5rem 0.75rem;
   text-decoration: none;
 }
@@ -106,10 +112,17 @@ section[id] {
 }
 
 .brand {
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-weight: 600;
   font-size: 1.125rem;
   text-decoration: none;
+  color: var(--text);
+}
+
+.brand:hover {
+  text-decoration: underline;
 }
 
 .nav {
@@ -121,12 +134,15 @@ section[id] {
 }
 
 .nav a {
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text-muted);
   text-decoration: none;
 }
 
 .nav a:hover {
-  color: var(--accent);
+  color: var(--text);
   text-decoration: underline;
 }
 
@@ -140,13 +156,13 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
 /* Homepage intro */
 
 .intro {
-  padding-block: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 3vw, 2rem);
+  padding-block: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 1.75rem);
 }
 
 .lede {
@@ -180,13 +196,42 @@ section[id] {
   min-width: 0;
 }
 
+.card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link:hover .card__title {
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+}
+
+.card:hover .cover {
+  border-color: var(--rule-strong);
+}
+
+/* Covers: typographic fallback or real project visuals, shown in their original colors */
+
 .cover {
+  position: relative;
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: flex-end;
   padding: clamp(1rem, 2vw, 1.5rem);
-  background: var(--cover);
+  background: var(--surface);
   border: 1px solid var(--rule);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
 }
 
 .cover__title {
@@ -195,12 +240,8 @@ section[id] {
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--text);
   overflow-wrap: anywhere;
-}
-
-.card:hover .cover {
-  border-color: var(--ink-muted);
 }
 
 .card__title {
@@ -212,16 +253,21 @@ section[id] {
 
 .card__text {
   margin: 0 0 0.625rem;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
-.card__link {
+.card__more {
   font-weight: 600;
+  color: var(--text);
 }
 
-/* About */
+/* About and Contact */
 
 .about {
+  padding-block: 3.5rem 0;
+}
+
+.contact {
   padding-block: 3.5rem 4rem;
 }
 
@@ -240,11 +286,68 @@ section[id] {
 }
 
 .facts dt {
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
 .facts dd {
   margin: 0;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 44rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+}
+
+.contact-list .label {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  flex: none;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--button-hover);
+  border-color: var(--button-hover);
+  text-decoration: none;
 }
 
 /* Project page */
@@ -254,7 +357,7 @@ section[id] {
 }
 
 .crumbs {
-  margin-bottom: 2rem;
+  margin: 0 0 2rem;
   font-size: 0.9375rem;
 }
 
@@ -273,23 +376,7 @@ section[id] {
   margin: 0 0 1.5rem;
   font-size: clamp(1.1875rem, 2vw, 1.375rem);
   line-height: 1.45;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.1rem;
-  border-radius: 2px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--accent-deep);
-  text-decoration: none;
+  color: var(--text-muted);
 }
 
 .project__figure {
@@ -328,7 +415,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
 .prose {
@@ -347,17 +434,49 @@ section[id] {
   overflow-wrap: anywhere;
 }
 
-/* Placeholder for content still awaiting confirmation from the owner */
+/* Placeholder for content still awaiting material from the owner */
 .todo {
   margin: 0;
   padding-left: 0.75rem;
-  border-left: 2px solid var(--rule);
-  color: var(--ink-muted);
+  border-left: 1px solid var(--rule-strong);
+  color: var(--text-muted);
   font-style: italic;
+}
+
+/* Evidence figures: keep screenshots and charts in their original colors */
+.evidence {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.evidence img {
+  width: 100%;
+  height: auto;
+}
+
+.evidence figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
 }
 
 .pager {
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .cover {
+    transition: none;
+  }
 }
