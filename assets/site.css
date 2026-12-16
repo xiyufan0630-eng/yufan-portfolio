@@ -468,6 +468,114 @@ section[id] {
   border-top: 1px solid var(--rule);
 }
 
+/* Image covers and figures (screenshots keep their original colors) */
+
+.cover--image {
+  padding: 0;
+  align-items: stretch;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.result-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.evidence--spaced {
+  margin-top: 1.5rem;
+}
+
+.evidence + p {
+  margin-top: 1.25rem;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Simple data-flow diagram: four sources, one warehouse, one load */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.flow__sources {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__sources li,
+.flow__node {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.flow__sources li {
+  color: var(--text-muted);
+}
+
+.flow__node strong {
+  display: block;
+  font-weight: 600;
+}
+
+.flow__node span {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.flow__node {
+  border-color: var(--text-muted);
+}
+
+.flow__arrow {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 40rem) {
+  .flow {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .flow__sources {
+    flex: 1 1 0;
+  }
+
+  .flow__node {
+    flex: 1 1 0;
+  }
+
+  .flow__arrow {
+    transform: none;
+  }
+}
+
 @media (max-width: 40rem) {
   .nav {
     gap: 1rem;
