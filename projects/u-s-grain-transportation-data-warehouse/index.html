@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U.S. Grain Transportation Data Warehouse | Yufan Xi</title>
+  <meta name="description" content="U.S. Grain Transportation Data Warehouse: a BADM 554 four-person team project that integrated public freight, rail tariff, port tonnage, and export data.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=dark-3">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../../">Yufan Xi</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#about">About</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap project">
+      <p class="crumbs"><a href="../../#work">&larr; All work</a></p>
+
+      <header>
+        <p class="eyebrow">BADM 554 · Four-person team project</p>
+        <h1>U.S. Grain Transportation Data Warehouse</h1>
+        <p class="project__summary">A team project that integrated four public data sources into a DuckDB warehouse, loaded to BigQuery, to show where corn and wheat move out through ports.</p>
+      </header>
+
+      <section class="project__section" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="prose">
+          <dl class="facts">
+            <dt>Course</dt>
+            <dd>BADM 554</dd>
+            <dt>Team</dt>
+            <dd>Four people</dd>
+            <dt>Sources</dt>
+            <dd>Freight, rail tariffs, port tonnage, exports</dd>
+            <dt>Warehouse</dt>
+            <dd>DuckDB, loaded to BigQuery</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="contribution">
+        <h2 id="contribution">My contribution</h2>
+        <div class="prose">
+          <p>I prepared the state-level freight baseline: total, rail, and water freight tonnage, and each mode’s share of that total.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="team-work">
+        <h2 id="team-work">Team work</h2>
+        <div class="prose">
+          <p>The team integrated the four public data sources, designed the warehouse, and validated the build.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="data-flow">
+        <h2 id="data-flow">Data flow</h2>
+        <div class="prose">
+          <div class="flow" role="group" aria-label="Four sources feed the integrated DuckDB warehouse, which is loaded to BigQuery.">
+            <ul class="flow__sources">
+              <li>Freight</li>
+              <li>Rail tariffs</li>
+              <li>Port tonnage</li>
+              <li>Exports</li>
+            </ul>
+            <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+            <div class="flow__node">
+              <strong>Integrated DuckDB warehouse</strong>
+              <span>Core fact table: one row per state, commodity, and year</span>
+            </div>
+            <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+            <div class="flow__node">
+              <strong>BigQuery load</strong>
+            </div>
+          </div>
+          <p class="note">The core fact table has 100 rows: 50 states and two commodities (corn and wheat) for 2022.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="result">
+        <h2 id="result">Result</h2>
+        <div class="prose">
+          <figure class="evidence">
+            <img src="../../assets/projects/grain/port-tonnage-corn-wheat-2022.webp" width="2000" height="1111" alt="Bar chart of corn and wheat shipped out through ports in 2022, in million metric tons. LA 33.6, WA 15.8, IL 10.8, MO 5.3 (green corridors); TX 3.6 and OR 2.0 (yellow export gateways). Four states ship 81% of assigned port grain." loading="lazy">
+            <figcaption>
+              Corn and wheat shipped out through ports, 2022 (million metric tons). Green: the four port corridors. Yellow: export gateways.
+            </figcaption>
+          </figure>
+          <p>Louisiana, Washington, Illinois, and Missouri accounted for about 81% of the 2022 corn and wheat outbound port tonnage that could be assigned to a state. The notebook reports 81.5%. Tonnage that could not be assigned to a single state is kept separate.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="quality">
+        <h2 id="quality">Quality checks</h2>
+        <div class="prose">
+          <p>A team review flagged 104 fact rows. The build was corrected to set Washington, D.C. and Puerto Rico aside, which gave the expected 100 rows. A second build reproduced the same table fingerprints.</p>
+          <p>Freight and all-cereal export measures are recorded at the state-year level. Summing their repeated values across corn and wheat would double-count them.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="recommendation">
+        <h2 id="recommendation">Recommendation</h2>
+        <div class="prose">
+          <p>The team recommends prioritizing the four port corridors (Louisiana, Washington, Illinois, and Missouri) in state-level logistics planning.</p>
+          <p class="note">Scope: this analysis describes where grain moves through ports. It does not trace where grain was grown, and it does not estimate commodity-specific volumes by transport mode.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="credits">
+        <h2 id="credits">Credits and sources</h2>
+        <div class="prose">
+          <p class="todo">To be added: names of the four team members.</p>
+          <p class="todo">To be added: the original names and links for the four public data sources.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <a href="../../#work">&larr; Back to all work</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>
