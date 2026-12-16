@@ -4,22 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yufan Xi | Portfolio</title>
-  <style>
-    body { margin: 0; background: #faf8f3; color: #17283b; font: 1rem/1.65 system-ui, sans-serif; }
-    main { max-width: 44rem; margin: auto; padding: clamp(2rem, 8vw, 6rem) 1.5rem; }
-    h1 { font: 700 clamp(3rem, 8vw, 5rem)/1 Georgia, serif; margin: 0 0 1rem; }
-    section { border-top: 1px solid #cdd5d2; margin-top: 3rem; padding-top: 1.25rem; }
-    a { color: #006b60; text-underline-offset: .2em; }
-  </style>
+  <meta name="description" content="Yufan Xi, graduate student at the University of Illinois Urbana-Champaign. Work in data analytics, business analytics, and interactive web projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main>
-    <h1>Yufan Xi</h1>
-    <p>Graduate student at the University of Illinois Urbana-Champaign with interests in data analytics, business analytics, and interactive web projects.</p>
-    <section aria-labelledby="work">
-      <h2 id="work">Selected Work</h2>
-      <h3><a href="https://xiyufan0630-eng.github.io/campustown-home-sales-site/">College-Town Home Sales</a></h3>
-      <p>An interactive analysis of college-town housing markets with charts, a map, and filters for exploring home sales.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./">Yufan Xi</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap" aria-label="Introduction">
+      <p class="lede">I am a graduate student at the University of Illinois Urbana-Champaign. My interests include data analytics, business analytics, and interactive web projects.</p>
+    </section>
+
+    <section class="wrap" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Work</h2>
+
+      <div class="grid">
+        <article class="card">
+          <div class="cover cover--type" aria-hidden="true">
+            <span class="cover__title">College-Town Home Sales</span>
+          </div>
+          <h3 class="card__title">College-Town Home Sales</h3>
+          <p class="card__text">An interactive analysis of college-town housing markets with charts, a map, and filters for exploring home sales.</p>
+          <a class="card__link" href="projects/college-town-home-sales/">View project<span class="visually-hidden">: College-Town Home Sales</span> &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <dl class="facts">
+        <dt>Study</dt>
+        <dd>Graduate student, University of Illinois Urbana-Champaign</dd>
+        <dt>Interests</dt>
+        <dd>Data analytics, business analytics, and interactive web projects</dd>
+      </dl>
     </section>
   </main>
 </body>
