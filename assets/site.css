@@ -236,7 +236,7 @@ section[id] {
 /* Two columns (text, screenshot) only when the content column is wide enough */
 @media (min-width: 64rem) {
   .step {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     align-items: start;
     gap: clamp(1.5rem, 3vw, 2.5rem);
   }
