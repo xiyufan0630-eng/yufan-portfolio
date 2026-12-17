@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yufan Xi | Portfolio</title>
   <meta name="description" content="Yufan Xi, graduate student in Business Analytics at the University of Illinois Urbana-Champaign.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0d0d0d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=dark-8">
+  <script>try{if(localStorage.getItem('yufan-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/site.css?v=theme-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,13 +19,21 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="./">Yufan Xi</a>
-      <nav aria-label="Primary">
+      <div class="site-nav">
+        <nav aria-label="Primary">
         <ul class="nav">
-          <li><a href="#work">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#product">Product</a></li>
+          <li><a href="#hobby">Hobby</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+        <div class="theme" role="group" aria-label="Color theme">
+          <button type="button" class="theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme__btn" data-theme-choice="dark" aria-pressed="true">Dark</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -35,8 +44,9 @@
       <p class="intro__school">University of Illinois <span class="nowrap">Urbana-Champaign</span></p>
     </section>
 
-    <section class="wrap" id="work" aria-labelledby="work-title">
-      <h2 class="section-title section-title--open" id="work-title">Work</h2>
+    <span id="work" class="anchor-alias"></span>
+    <section class="wrap home-section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title section-title--open" id="projects-title">Projects</h2>
 
       <div class="grid">
         <article class="card">
@@ -108,6 +118,40 @@
       </div>
     </section>
 
+    <section class="wrap home-section" id="product" aria-labelledby="product-title">
+      <h2 class="section-title section-title--open" id="product-title">Product</h2>
+
+      <div class="grid">
+        <article class="card">
+          <a class="card__link" href="projects/birthday-gift-studio/">
+            <div class="cover cover--typo">
+              <p class="cover__title">Birthday Gift Studio</p>
+            </div>
+            <h3 class="card__title">Birthday Gift Studio</h3>
+          </a>
+          <p class="card__text">A gift product project. Photos and project details will be added once they are ready.</p>
+          <a class="card__more" href="projects/birthday-gift-studio/">View project<span class="visually-hidden">: Birthday Gift Studio</span> &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap home-section" id="hobby" aria-labelledby="hobby-title">
+      <h2 class="section-title section-title--open" id="hobby-title">Hobby</h2>
+
+      <div class="grid">
+        <article class="card">
+          <a class="card__link" href="projects/handmade-works/">
+            <div class="cover cover--typo">
+              <p class="cover__title">Handmade Works</p>
+            </div>
+            <h3 class="card__title">Handmade Works</h3>
+          </a>
+          <p class="card__text">Perler bead art, cooking, and ceramic plates that I made by hand.</p>
+          <a class="card__more" href="projects/handmade-works/">View project<span class="visually-hidden">: Handmade Works</span> &rarr;</a>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap about" id="about" aria-labelledby="about-title">
       <h2 class="section-title" id="about-title">About</h2>
       <dl class="facts">
@@ -136,5 +180,6 @@
       </ul>
     </section>
   </main>
+  <script src="assets/site.js?v=theme-1" defer></script>
 </body>
 </html>
