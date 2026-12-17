@@ -148,6 +148,12 @@ section[id] {
 
 /* Shared section label */
 
+/* Used where a section follows the centered intro: no divider, so the page does not feel boxed in */
+.section-title.section-title--open {
+  padding-top: 0;
+  border-top: none;
+}
+
 .section-title {
   margin: 0 0 1.25rem;
   padding-top: 1rem;
@@ -161,15 +167,41 @@ section[id] {
 
 /* Homepage intro */
 
+/* Centered homepage intro: name, program, school.
+   Padding is about 44-56px on phones and 72-88px on desktop. */
 .intro {
-  padding-block: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 1.75rem);
+  padding-block: clamp(2.75rem, 1.5rem + 4vw, 5.5rem);
+  text-align: center;
 }
 
-.lede {
+.intro__name {
   margin: 0;
-  max-width: 34em;
-  font-size: clamp(1.25rem, 2.3vw, 1.625rem);
+  font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); /* 36-52px */
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.intro__program {
+  margin: 1rem 0 0;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem); /* 19-22px */
   line-height: 1.35;
+  color: var(--text);
+}
+
+.intro__school {
+  margin: 0.5rem 0 0;
+  font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.125rem); /* 15-18px */
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: balance;
+  max-width: 28em;
+  margin-inline: auto;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 /* Gallery */
