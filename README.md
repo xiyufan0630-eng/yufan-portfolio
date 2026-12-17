@@ -18,3 +18,4 @@ All links are relative, so the site works under `/yufan-portfolio/`.
 3. Replace the typographic cover with an image only when a verified screenshot or chart is supplied.
 4. Add a card to the Work grid in `index.html`. Each card needs a title, one sentence, and a link to the project page.
 5. Keep the relative paths: `../../assets/site.css` and `../../` for links back to the homepage.
+6. Do not add a separate credits section. Put attribution next to the work it describes: in the project background, in the contribution, or in the chart caption.
