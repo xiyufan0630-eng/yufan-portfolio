@@ -41,7 +41,7 @@
       <section class="project__section" aria-labelledby="background">
         <h2 id="background">Project Background</h2>
         <div class="prose">
-          <p>This project explored whether customer characteristics and account activity could help identify customers who might leave the bank. When a retention team has limited outreach capacity, knowing which customers are most likely to leave helps it decide whom to contact.</p>
+          <p>This project explored whether customer characteristics and account activity could help identify customers who might leave the bank. A retention team has limited outreach capacity, so it needs to know which customers are most likely to leave and whom to contact first. The comparison here asks how many actual churners each model catches, not only how accurate it is overall. A model that is accurate on the many customers who stay can still miss most of the customers who leave.</p>
         </div>
       </section>
 
@@ -50,7 +50,7 @@
         <div class="prose">
           <dl class="facts">
             <dt>Dataset</dt>
-            <dd>10,000 bank customers</dd>
+            <dd>10,000 bank customers. Public dataset, “Predicting churn for bank customers” on <a href="https://www.kaggle.com/adammaus/predicting-churn-for-bank-customers" target="_blank" rel="noopener">Kaggle<span class="visually-hidden"> (opens in a new tab)</span></a>, as cited in the analysis notebook.</dd>
             <dt>Models</dt>
             <dd>Logistic Regression, K-Nearest Neighbors, Random Forest</dd>
             <dt>Tools</dt>
@@ -78,14 +78,14 @@
               Exited = 0 means the customer stayed. Exited = 1 means the customer left. Customers who left tend to be older: their box sits higher. Customers who stayed include many older outliers.
             </figcaption>
           </figure>
-          <p>I encoded the categorical features and standardized the numerical inputs where applicable. I used a stratified train-test split so the churn proportion was preserved in both sets.</p>
+          <p>I used a stratified train-test split: 25% of customers were held out for testing, and the churn proportion was kept the same in the training and test sets. The split gave 7,500 training customers and 2,500 test customers. I encoded the categorical features (country one-hot, gender ordinal) and standardized the numerical inputs. I fit the encoders and the scaler on the training set only, then applied them to the test set, so the test customers did not shape any preprocessing step.</p>
         </div>
       </section>
 
       <section class="project__section" aria-labelledby="model-evaluation">
         <h2 id="model-evaluation">Model evaluation</h2>
         <div class="prose">
-          <p>Results on the held-out test set:</p>
+          <p>Each model’s settings were tuned with 5-fold cross-validation on the training set. Results below are from the held-out test set, which the models had not seen during training:</p>
           <div class="table-wrap">
             <table class="results">
               <caption class="visually-hidden">Held-out test set results for three models</caption>
@@ -121,12 +121,12 @@
           </div>
           <p class="note">Random Forest (highlighted) scored highest on accuracy, precision, and recall in this test.</p>
 
-          <p>In plain terms: among the customers the Random Forest model flagged, 80% actually churned. It identified about 41% of all customers who actually churned.</p>
-          <p>Recall matters for a retention team because it measures how many customers who actually leave the model would reach. At about 41%, the model still misses roughly 59% of them, so the team would need to weigh that gap against the cost of contacting customers who would have stayed.</p>
+          <p>In plain terms, the two columns that matter most for outreach are precision and recall. Precision of 80.00% means that 8 of every 10 customers the Random Forest model flagged had actually churned, so the team’s outreach would mostly reach customers who were leaving. Recall of 40.86% means the model identified about 41 of every 100 customers who actually churned. About 59 of every 100 were missed.</p>
+          <p>Recall matters for a retention team because it measures how many customers who really leave the model would put in front of the team. A model with high precision but low recall is reliable on the customers it flags, but it leaves much of the churn unaddressed. The team would weigh that gap against the cost of contacting customers who would have stayed.</p>
 
           <figure class="evidence evidence--spaced">
             <img src="../../assets/projects/bank-churn/roc-curve-random-forest.png" width="1360" height="948" alt="ROC curve for the Random Forest model. The curve rises well above the dashed diagonal reference line, which represents chance." loading="lazy">
-            <figcaption>ROC curve for the Random Forest model. The dashed line is the reference for chance.</figcaption>
+            <figcaption>ROC curve for the Random Forest model, with area under the curve (AUC) of 0.85 in the notebook output. The dashed line is the reference for chance.</figcaption>
           </figure>
         </div>
       </section>
@@ -134,15 +134,15 @@
       <section class="project__section" aria-labelledby="feature-importance">
         <h2 id="feature-importance">Feature importance</h2>
         <div class="prose">
-          <p>In a separate feature-importance analysis of the Random Forest model, age ranked first, account balance ranked fourth, and number of products ranked fifth. These are important predictors in that analysis. This is separate from the held-out model comparison above, and it does not establish that any of these factors causes customers to leave.</p>
+          <p>This is a separate analysis from the held-out comparison above. I fit a Random Forest with default settings on all 10,000 customers and ranked the predictors by importance. Age ranked first, account balance ranked fourth, and number of products ranked fifth. These are important predictors in that analysis. Importance shows how much each predictor helped the model separate churners from non-churners. It does not show that any factor causes customers to leave.</p>
         </div>
       </section>
 
       <section class="project__section" aria-labelledby="conclusion">
         <h2 id="conclusion">Conclusion</h2>
         <div class="prose">
-          <p>Random Forest performed best among the three tested models, with 85.88% accuracy, 80.00% precision, and 40.86% recall. A retention team could use it to rank customers by churn risk: 80% of the customers it flagged had churned, and it caught about 41% of all actual churners.</p>
-          <p>A useful next step is to test different decision thresholds, so the team can see how many likely churners it could catch within its outreach capacity. That threshold testing is future work and is not part of the current results.</p>
+          <p>Random Forest performed best among the three tested models on the held-out test set, with 85.88% accuracy, 80.00% precision, and 40.86% recall. It is the strongest of the three for flagging likely churners, but about 59% of actual churners were still missed.</p>
+          <p>A useful next step is threshold testing. The results above use the model’s default cutoff for calling a customer a likely churner. Testing other cutoffs would show how many churners the team could catch at each level of outreach, which would let it match the list to its capacity. That threshold testing is future work and is not part of the current results.</p>
         </div>
       </section>
 
