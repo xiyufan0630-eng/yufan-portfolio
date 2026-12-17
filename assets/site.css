@@ -498,6 +498,69 @@ section[id] {
   margin-top: 1.25rem;
 }
 
+/* Model results table: fits phone widths; the best row is marked by weight, background, and a note */
+
+.table-wrap {
+  margin: 0.5rem 0 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.results th,
+.results td {
+  padding: 0.7rem 0.6rem;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: normal;
+}
+
+.results th:first-child,
+.results td:first-child {
+  text-align: left;
+}
+
+.results th {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.results tbody th {
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.results tbody tr:last-child th,
+.results tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.results .is-best th,
+.results .is-best td {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.results .is-best th::before {
+  content: "▲ ";
+  color: var(--text-muted);
+  font-size: 0.75em;
+  vertical-align: middle;
+}
+
 .note {
   color: var(--text-muted);
   font-size: 0.9375rem;
