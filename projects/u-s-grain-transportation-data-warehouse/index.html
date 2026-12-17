@@ -39,7 +39,7 @@
       <section class="project__section" aria-labelledby="background">
         <h2 id="background">Project Background</h2>
         <div class="prose">
-          <p>This was a four-person team project. Grain logistics planning depends on understanding where crops move and how concentrated those flows are. The team integrated public sources covering freight, rail tariffs, port tonnage, and exports in DuckDB and BigQuery. My individual contribution was preparing the state-level freight baseline. One question the warehouse helped us answer was how concentrated outbound corn and wheat tonnage was across ports in 2022.</p>
+          <p>This was a four-person team project. Grain logistics planning depends on understanding where crops move and how concentrated those flows are. The team integrated four public sources covering freight, rail tariffs, port tonnage, and exports. Each source named states and measured grain differently, so they had to be brought onto one shared state and commodity key before they could be compared. The team built that integrated warehouse in DuckDB and loaded it to BigQuery. My individual contribution was preparing the state-level freight baseline. One question the warehouse helped us answer was how concentrated outbound corn and wheat tonnage was across ports in 2022.</p>
         </div>
       </section>
 
@@ -110,15 +110,15 @@
       <section class="project__section" aria-labelledby="quality">
         <h2 id="quality">Quality checks</h2>
         <div class="prose">
-          <p>A team review flagged 104 fact rows. The build was corrected to set Washington, D.C. and Puerto Rico aside, which gave the expected 100 rows. A second build reproduced the same table fingerprints.</p>
-          <p>Freight and all-cereal export measures are recorded at the state-year level. Summing their repeated values across corn and wheat would double-count them.</p>
+          <p><strong>Row-count check.</strong> The design expects one fact row per state and commodity: 50 states × 2 commodities = 100 rows. A team review flagged 104 fact rows, because Washington, D.C. and Puerto Rico were also being counted as states. The build was corrected to set both aside and list what was set aside, which gave the expected 100 rows. The fact table also has primary and foreign keys, so DuckDB rejects a repeated or orphan key. A second build reproduced the same table fingerprints.</p>
+          <p><strong>No double-counting.</strong> Freight and all-cereal export measures are recorded at the state-year level, so the same value appears on the corn row and the wheat row. The build checks that the two copies match and keeps one value per state. Summing them across commodities would double-count them.</p>
         </div>
       </section>
 
       <section class="project__section" aria-labelledby="conclusion">
         <h2 id="conclusion">Conclusion</h2>
         <div class="prose">
-          <p>Louisiana, Washington, Illinois, and Missouri together accounted for about 81% of the 2022 outbound corn and wheat port tonnage assigned to a state. That concentration supports prioritizing these four port corridors in state-level logistics planning.</p>
+          <p>In the port-tonnage chart, Louisiana (33.6 million metric tons), Washington (15.8), Illinois (10.8), and Missouri (5.3) together accounted for about 81% of the 2022 outbound corn and wheat port tonnage assigned to a state. Tonnage that could not be assigned to one state is excluded from that share. The concentration supports prioritizing these four port corridors in state-level logistics planning, since a small number of corridors carries most of the assigned tonnage.</p>
           <p>The analysis shows where grain moved through ports. Tracing where it was grown would require origin data, and the analysis does not estimate commodity-specific volumes by transport mode.</p>
         </div>
       </section>
