@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Customer Churn Prediction | Yufan Xi</title>
+  <meta name="description" content="Bank Customer Churn Prediction: compared three machine learning models to identify likely churners in a dataset of 10,000 bank customers.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=dark-4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../../">Yufan Xi</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#about">About</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap project">
+      <p class="crumbs"><a href="../../#work">&larr; All work</a></p>
+
+      <header>
+        <p class="eyebrow">June 2026</p>
+        <h1>Bank Customer Churn Prediction</h1>
+        <p class="project__summary">Compared three machine learning models to identify likely churners in a dataset of 10,000 bank customers.</p>
+      </header>
+
+      <section class="project__section" aria-labelledby="background">
+        <h2 id="background">Project Background</h2>
+        <div class="prose">
+          <p>This project explored whether customer characteristics and account activity could help identify customers who might leave the bank. When a retention team has limited outreach capacity, knowing which customers are most likely to leave helps it decide whom to contact.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="prose">
+          <dl class="facts">
+            <dt>Dataset</dt>
+            <dd>10,000 bank customers</dd>
+            <dt>Models</dt>
+            <dd>Logistic Regression, K-Nearest Neighbors, Random Forest</dd>
+            <dt>Tools</dt>
+            <dd>Python</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="contribution">
+        <h2 id="contribution">My contribution</h2>
+        <div class="prose">
+          <p>I analyzed the 10,000-customer dataset in Python, explored differences between churn groups, prepared the features, and trained and evaluated three classifiers.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="preprocessing">
+        <h2 id="preprocessing">Exploratory analysis and preprocessing</h2>
+        <div class="prose">
+          <h3 class="result-title">Customer Age by Churn Status</h3>
+          <figure class="evidence">
+            <img src="../../assets/projects/bank-churn/customer-age-by-churn-status.webp" width="644" height="492" alt="Box plots of customer age for customers who stayed (Exited = 0) and customers who left (Exited = 1). The box for customers who left sits higher than the box for customers who stayed, and the stayer group has many older outliers." loading="lazy">
+            <figcaption>
+              Exited = 0 means the customer stayed. Exited = 1 means the customer left. Customers who left tend to be older: their box sits higher. Customers who stayed include many older outliers.
+            </figcaption>
+          </figure>
+          <p>I encoded the categorical features and standardized the numerical inputs where applicable. I used a stratified train-test split so the churn proportion was preserved in both sets.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="model-evaluation">
+        <h2 id="model-evaluation">Model evaluation</h2>
+        <div class="prose">
+          <p>Results on the held-out test set:</p>
+          <div class="table-wrap">
+            <table class="results">
+              <caption class="visually-hidden">Held-out test set results for three models</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Accuracy</th>
+                  <th scope="col">Precision</th>
+                  <th scope="col">Recall</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-best">
+                  <th scope="row">Random Forest</th>
+                  <td>85.88%</td>
+                  <td>80.00%</td>
+                  <td>40.86%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Logistic Regression</th>
+                  <td>81.00%</td>
+                  <td>60.49%</td>
+                  <td>19.25%</td>
+                </tr>
+                <tr>
+                  <th scope="row">K-Nearest Neighbors</th>
+                  <td>84.28%</td>
+                  <td>72.83%</td>
+                  <td>36.35%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Random Forest (highlighted) scored highest on accuracy, precision, and recall in this test.</p>
+
+          <p>In plain terms: among the customers the Random Forest model flagged, 80% actually churned. It identified about 41% of all customers who actually churned.</p>
+          <p>Recall matters for a retention team because it measures how many customers who actually leave the model would reach. At about 41%, the model still misses roughly 59% of them, so the team would need to weigh that gap against the cost of contacting customers who would have stayed.</p>
+
+          <figure class="evidence evidence--spaced">
+            <img src="../../assets/projects/bank-churn/roc-curve-random-forest.png" width="1360" height="948" alt="ROC curve for the Random Forest model. The curve rises well above the dashed diagonal reference line, which represents chance." loading="lazy">
+            <figcaption>ROC curve for the Random Forest model. The dashed line is the reference for chance.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="feature-importance">
+        <h2 id="feature-importance">Feature importance</h2>
+        <div class="prose">
+          <p>In a separate feature-importance analysis of the Random Forest model, age ranked first, account balance ranked fourth, and number of products ranked fifth. These are important predictors in that analysis. This is separate from the held-out model comparison above, and it does not establish that any of these factors causes customers to leave.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="conclusion">
+        <h2 id="conclusion">Conclusion</h2>
+        <div class="prose">
+          <p>Random Forest performed best among the three tested models, with 85.88% accuracy, 80.00% precision, and 40.86% recall. A retention team could use it to rank customers by churn risk: 80% of the customers it flagged had churned, and it caught about 41% of all actual churners.</p>
+          <p>A useful next step is to test different decision thresholds, so the team can see how many likely churners it could catch within its outreach capacity. That threshold testing is future work and is not part of the current results.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="credits">
+        <h2 id="credits">Credits and sources</h2>
+        <div class="prose">
+          <p class="todo">Dataset source: to be confirmed. The exact source could not be verified from the materials available for this page.</p>
+          <p class="note">Raw customer records and the analysis notebook are not included in this repository.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <a href="../../#work">&larr; Back to all work</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

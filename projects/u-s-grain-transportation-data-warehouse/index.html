@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=dark-3">
+  <link rel="stylesheet" href="../../assets/site.css?v=dark-4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,8 +34,14 @@
 
       <header>
         <h1>U.S. Grain Transportation Data Warehouse</h1>
-        <p class="project__summary">A team project that integrated four public data sources into a DuckDB warehouse, loaded to BigQuery, to show where corn and wheat move out through ports.</p>
       </header>
+
+      <section class="project__section" aria-labelledby="background">
+        <h2 id="background">Project Background</h2>
+        <div class="prose">
+          <p>Grain logistics planning depends on understanding where crops move and how concentrated those flows are. Our four-person team integrated public sources covering freight, rail tariffs, port tonnage, and exports in DuckDB and BigQuery. My individual contribution was preparing the state-level freight baseline. One question the warehouse helped us answer was how concentrated outbound corn and wheat tonnage was across ports in 2022.</p>
+        </div>
+      </section>
 
       <section class="project__section" aria-labelledby="overview">
         <h2 id="overview">Overview</h2>
@@ -60,7 +66,7 @@
       <section class="project__section" aria-labelledby="team-work">
         <h2 id="team-work">Team work</h2>
         <div class="prose">
-          <p>The team integrated the four public data sources, designed the warehouse, and validated the build.</p>
+          <p>Warehouse integration, warehouse design, and validation were team work.</p>
         </div>
       </section>
 
@@ -97,7 +103,7 @@
               Corn and wheat shipped out through ports, 2022 (million metric tons). Green: the four port corridors. Yellow: export gateways.
             </figcaption>
           </figure>
-          <p>Louisiana, Washington, Illinois, and Missouri accounted for about 81% of the 2022 corn and wheat outbound port tonnage that could be assigned to a state. The notebook reports 81.5%. Tonnage that could not be assigned to a single state is kept separate.</p>
+          <p>Tonnage that could not be assigned to a single state is kept separate from the state figures.</p>
         </div>
       </section>
 
@@ -109,11 +115,11 @@
         </div>
       </section>
 
-      <section class="project__section" aria-labelledby="recommendation">
-        <h2 id="recommendation">Recommendation</h2>
+      <section class="project__section" aria-labelledby="conclusion">
+        <h2 id="conclusion">Conclusion</h2>
         <div class="prose">
-          <p>The team recommends prioritizing the four port corridors (Louisiana, Washington, Illinois, and Missouri) in state-level logistics planning.</p>
-          <p class="note">Scope: this analysis describes where grain moves through ports. It does not trace where grain was grown, and it does not estimate commodity-specific volumes by transport mode.</p>
+          <p>Louisiana, Washington, Illinois, and Missouri together accounted for about 81% of the 2022 outbound corn and wheat port tonnage assigned to a state. That concentration supports prioritizing these four port corridors in state-level logistics planning.</p>
+          <p>The analysis shows where grain moved through ports. Tracing where it was grown would require origin data, and the analysis does not estimate commodity-specific volumes by transport mode.</p>
         </div>
       </section>
 
