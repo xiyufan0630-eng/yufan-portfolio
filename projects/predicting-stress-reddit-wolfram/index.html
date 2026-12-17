@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Stress from Reddit Posts with Wolfram | Yufan Xi</title>
+  <meta name="description" content="Predicting Stress from Reddit Posts with Wolfram: compared a LIWC word-feature model with a full-text model on labeled Reddit text.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=dark-4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../../">Yufan Xi</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#about">About</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap project">
+      <p class="crumbs"><a href="../../#work">&larr; All work</a></p>
+
+      <header>
+        <h1>Predicting Stress from Reddit Posts with Wolfram</h1>
+        <p class="project__summary">Compared a word-feature model with a full-text model for detecting stress in labeled Reddit text.</p>
+      </header>
+
+      <section class="project__section" aria-labelledby="background">
+        <h2 id="background">Project Background</h2>
+        <div class="prose">
+          <p>Reddit hosts far more posts and comments than any community team can read. This project asked whether the language of a post could help predict whether its writer was stressed, so that a team could review the text that most likely needs support first.</p>
+          <p>The target is a human label. Each text segment in the dataset was labeled by annotators as stressed or not stressed. The models learn to reproduce that label from the text. They do not diagnose anyone, and they were not given the subreddit or the label as an input when predicting.</p>
+          <p>The analysis was built in Wolfram Language, using its Import, Classify, and ClassifierMeasurements functions.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="prose">
+          <dl class="facts">
+            <dt>Dataset</dt>
+            <dd>Dreaddit labeled Reddit text segments: 2,838 training and 715 test segments from the original files. Turcan, E. &amp; McKeown, K. (2019), <em>Dreaddit: A Reddit Dataset for Stress Analysis in Social Media</em>.</dd>
+            <dt>Target</dt>
+            <dd>Annotator label: stressed or non-stressed</dd>
+            <dt>Models</dt>
+            <dd>Model A: logistic regression on 8 LIWC word-category features. Model B: logistic regression on the full text.</dd>
+            <dt>Tool</dt>
+            <dd>Wolfram Language</dd>
+            <dt>Team</dt>
+            <dd>Four-person team project</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="approach">
+        <h2 id="approach">Approach and My Contribution</h2>
+        <div class="prose">
+          <p>The team followed the same workflow for both models. The only difference was the input.</p>
+          <ol>
+            <li>Load the training and test files.</li>
+            <li>Locate the text and label columns in each file.</li>
+            <li>Build each segment from its text and its stress or non-stress label.</li>
+            <li>Train a logistic regression on the training text only.</li>
+            <li>Predict the 715 unseen test segments.</li>
+            <li>Judge the results with accuracy, precision, recall, F1, and a confusion matrix, against a baseline of always predicting stress (51.6% of the test set).</li>
+          </ol>
+
+          <h3 class="result-title">Model A: LIWC word-category features</h3>
+          <p>LIWC (Linguistic Inquiry and Word Count) is a word-counting tool. For each segment, it reports the share of words that fall into psychological categories. Model A uses eight of these scores. Tone and Clout are summary scores for how upbeat and confident a text reads. Analytic measures how formal and logical it reads, and Authentic measures how personal and candid it reads. The other four are word counts: first-person “I,” anxiety words, anger words, and sadness words.</p>
+          <p>The team tested 8 features against 31. On a validation set of 571 segments, the 31-feature version gained only 0.5 points of accuracy, a difference that was not statistically significant (p = 0.84). The smaller model was kept.</p>
+          <figure class="evidence">
+            <table class="results">
+              <caption class="visually-hidden">LIWC feature averages for non-stressed and stressed segments across all 3,553 labeled segments</caption>
+              <thead>
+                <tr>
+                  <th scope="col">LIWC feature</th>
+                  <th scope="col">Non-stressed mean</th>
+                  <th scope="col">Stressed mean</th>
+                  <th scope="col">Pattern</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Tone</th><td>49.8</td><td>18.1</td><td>Lower in stressed</td></tr>
+                <tr><th scope="row">Clout</th><td>53.4</td><td>28.6</td><td>Lower in stressed</td></tr>
+                <tr><th scope="row">Analytic</th><td>41.6</td><td>29.2</td><td>Lower in stressed</td></tr>
+                <tr><th scope="row">Authentic</th><td>58.5</td><td>75.9</td><td>Higher in stressed</td></tr>
+                <tr><th scope="row">First-person “I”</th><td>7.26%</td><td>10.83%</td><td>Higher in stressed</td></tr>
+                <tr><th scope="row">Anxiety words</th><td>0.51%</td><td>1.31%</td><td>Higher in stressed</td></tr>
+                <tr><th scope="row">Anger words</th><td>0.59%</td><td>1.21%</td><td>Higher in stressed</td></tr>
+                <tr><th scope="row">Sadness words</th><td>0.37%</td><td>0.81%</td><td>Higher in stressed</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Average LIWC scores by label across all 3,553 labeled segments. Word categories are shares of each segment’s words. These are language patterns, not psychological assessments or causes.</figcaption>
+          </figure>
+
+          <h3 class="result-title">Model B: full text as input</h3>
+          <p>Model B uses the whole text of each segment as its input, with no feature selection. Wolfram’s Classify function learns its own patterns from the training text, and the test text is then classified without the labels.</p>
+          <figure class="evidence">
+            <img src="../../assets/projects/stress-reddit/r-anxiety-word-use.webp" width="1982" height="860" alt="Two word clouds for r/anxiety segments. The non-stressed cloud (234 segments) is dominated by words such as anxiety, know, people and really. The stressed cloud (416 segments) shows anxiety, time, feel, know and really larger, with words such as anxious, panic and attacks also visible." loading="lazy">
+            <figcaption>r/anxiety word use by stress label (Dreaddit data, Turcan &amp; McKeown, 2019). Larger words appear more often. Words that stand out most: in stressed segments, “coming” (19.5×), “stomach” (18.3×), and “shit” (13.6×) appear much more often than in non-stressed segments. Here × means times more frequent per 1,000 words, smoothed. These are word associations, not causes.</figcaption>
+          </figure>
+
+          <p>My contribution: I worked on this four-person team project. The materials I have do not record each member’s individual role, so this section describes the team’s approach. <strong>My specific role needs confirmation before this page is final.</strong></p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <div class="prose">
+          <p>Both models were scored on the same 715 held-out test segments, where 369 are stressed.</p>
+          <div class="table-wrap">
+            <table class="results">
+              <caption class="visually-hidden">Test-set results for the LIWC model and the full-text model</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Accuracy</th>
+                  <th scope="col">Precision</th>
+                  <th scope="col">Recall</th>
+                  <th scope="col">F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-best">
+                  <th scope="row">Model B: full text</th>
+                  <td>76.5%</td>
+                  <td>75.7%</td>
+                  <td>80.2%</td>
+                  <td>77.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Model A: LIWC (8 features)</th>
+                  <td>73.8%</td>
+                  <td>72.9%</td>
+                  <td>78.6%</td>
+                  <td>75.6%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Model B (highlighted) is higher on all four metrics. Its margin over Model A is small, and the difference in accuracy is not statistically significant (p = 0.17).</p>
+
+          <figure class="evidence">
+            <img src="../../assets/projects/stress-reddit/model-comparison-full.webp" width="2000" height="870" alt="Horizontal bar chart comparing the LIWC model (light gray bars) and the text model (black bars) on accuracy, precision, recall, and F1. The text model is slightly longer on each metric: accuracy 76.5% vs 73.8%, precision 75.7% vs 72.9%, recall 80.2% vs 78.6%, F1 77.9% vs 75.6%. A dashed line marks the 51.6% baseline." loading="lazy">
+            <figcaption>Model comparison on the same 715 held-out test segments. Dashed line: the 51.6% baseline of always predicting stress. The text model leads on every metric, but the gap is narrow.</figcaption>
+          </figure>
+
+          <p>What the results show: the text model flags 391 segments as stressed, of which 296 are stressed. It misses 73 stressed segments. The LIWC model flags 398, of which 290 are stressed, and misses 79. Fewer false alarms means reviewers read fewer segments that need no support. Per 1,000 test segments, Model B flags 547 for review and those contain about 414 of the 516 stressed segments. Reading 547 at random would find about 282.</p>
+        </div>
+      </section>
+
+      <section class="project__section" aria-labelledby="conclusion">
+        <h2 id="conclusion">Conclusion</h2>
+        <div class="prose">
+          <p>The full-text model was the better detector in this test, and the team recommended it for a human-review workflow. It flags fewer non-stressed segments than the LIWC model, which would reduce the reading load on reviewers, while catching a similar share of stressed segments.</p>
+          <p>The evidence supports a narrow use: ranking segments so that people read the likely ones first. Its limit is that both models still miss about 1 in 5 stressed segments, and relationship posts were the community where both missed the most. The labels describe text written in this dataset, not people, so the flags should support reviewers rather than make decisions.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <a href="../../#work">&larr; Back to all work</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>
