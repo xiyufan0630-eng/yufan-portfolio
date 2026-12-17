@@ -895,6 +895,13 @@ section[id] {
   }
 }
 
+/* Single photo in a gallery: keeps a readable width instead of a half-width column */
+@media (min-width: 52rem) {
+  .gallery.gallery--single {
+    grid-template-columns: minmax(0, 26rem);
+  }
+}
+
 /* Analysis workflow: five steps, left to right on desktop, stacked on phones */
 .workflow {
   list-style: none;
