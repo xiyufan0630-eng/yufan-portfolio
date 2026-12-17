@@ -415,6 +415,39 @@ section[id] {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
 }
 
+/* Typographic cover on white: used only by the AWG grocery case study */
+.cover--paper {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  background: #FFFFFF;
+  color: #111111;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  text-align: left;
+}
+
+.cover--paper .cover__title {
+  margin: 0;
+  color: #111111;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  max-width: 11em;
+}
+
+.cover__subtitle {
+  margin: 0.75rem 0 0;
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+.project__subtitle {
+  margin: 0.375rem 0 0;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
 .cover--wide {
   aspect-ratio: 21 / 9;
   padding: clamp(1.25rem, 3vw, 2.5rem);
