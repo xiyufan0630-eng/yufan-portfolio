@@ -242,10 +242,12 @@ section[id] {
   }
 }
 
-/* Card cover for Still Sealed: full homepage image filled into the 4:3 card, envelope kept in view */
+/* Card cover for Still Sealed: the full homepage image, uncropped, with neutral padding in the 4:3 frame */
 .cover img.cover-fill {
-  object-fit: cover;
+  object-fit: contain;
   object-position: 50% 50%;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  background: var(--surface);
 }
 
 /* Text-only cover used for projects without photos (Product and Hobby) */
