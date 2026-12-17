@@ -242,6 +242,18 @@ section[id] {
   }
 }
 
+/* Favorite Anime: a feature heading and intro, then the photos */
+.anime__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.anime__gallery {
+  margin-top: 1.5rem;
+}
+
 /* Card cover for Still Sealed: the full homepage image, uncropped, with neutral padding in the 4:3 frame */
 .cover img.cover-fill {
   object-fit: contain;
