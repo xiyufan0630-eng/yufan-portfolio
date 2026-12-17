@@ -16,6 +16,18 @@
   font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Light theme: applied by data-theme="light" on <html>. Dark is the default. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f2ea;          /* warm off-white page */
+  --surface: #ffffff;     /* white card and cover surfaces */
+  --text: #1c1b19;        /* dark ink */
+  --text-muted: #5b5853;  /* about 6.3:1 on the page background */
+  --rule: #d9d4ca;        /* subtle gray borders */
+  --rule-strong: #6f6b64;
+  --button-hover: #2a2926;
+}
+
 *,
 *::before,
 *::after {
@@ -105,10 +117,69 @@ section[id] {
 
 .site-header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   min-height: 3.5rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 clamp(0.75rem, 2.5vw, 1.5rem);
+}
+
+/* Compact light/dark switch: a segmented control; the pressed option is filled */
+.theme {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+}
+
+.theme__btn {
+  min-height: 2.25rem;
+  min-width: 3.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.theme__btn:hover {
+  color: var(--text);
+}
+
+.theme__btn[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.theme__btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.anchor-alias {
+  display: block;
+  height: 0;
+}
+
+.home-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+/* Text-only cover used for projects without photos (Product and Hobby) */
+.cover--typo {
+  background: var(--surface);
 }
 
 .brand {
